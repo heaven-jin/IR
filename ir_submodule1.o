@@ -1,0 +1,8 @@
+# ir_submodule1.o - 子模块1
+# 演示模块化编程
+
+IR_Console.IR_PrintLine "  [子模块1] 开始执行"
+IR_Console.IR_PrintLine "  [子模块1] 执行数据初始化"
+IR_Console.IR_PrintLine "  [子模块1] 执行核心算法"
+IR_Console.IR_PrintLine "  [子模块1] 返回处理结果"
+IR_Console.IR_PrintLine "  [子模块1] 执行完成"

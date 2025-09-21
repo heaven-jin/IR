@@ -1,0 +1,8 @@
+# ir_user_interface.o - 用户界面模块
+
+IR_Console.IR_PrintLine "    ▸ 用户界面模块启动"
+IR_Console.IR_PrintLine "    ▸ 初始化GUI组件"
+IR_Console.IR_PrintLine "    ▸ 设置事件处理器"
+IR_Console.IR_PrintLine "    ▸ 显示主界面"
+IR_Console.IR_PrintLine "    ▸ 等待用户交互"
+IR_Console.IR_PrintLine "    ▸ 用户界面准备就绪"

@@ -1,0 +1,16 @@
+# IR框架基础测试程序
+# 只测试控制台功能
+
+# 加载控制台模块
+load_dll "IR_Console"
+
+# 主程序
+function main():
+    IR_Console.IR_PrintLine "=== IR框架基础测试 ==="
+    IR_Console.IR_PrintLine "控制台模块加载成功"
+    IR_Console.IR_PrintLine "这是一个简单的测试程序"
+    IR_Console.IR_PrintLine "测试完成"
+endfunction
+
+# 启动程序
+main()

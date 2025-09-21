@@ -1,0 +1,25 @@
+# IR框架 DLL配置文件
+# 格式: DLL名称=相对路径
+# 注释以#开头
+
+# 基础层DLL
+IR_Base=dll\base\IR_Base.dll
+IR_GUI=dll\base\IR_GUI.dll
+IR_TextEditor=dll\base\IR_TextEditor.dll
+
+# 控制台DLL
+IR_Console=dll\IR_Console.dll
+
+# 核心功能DLL
+IR_Math=dll\IR_Math.dll
+IR_File=dll\IR_File.dll
+IR_System=dll\IR_System.dll
+
+# 扩展DLL（可选）
+# IR_Network=dll\external\IR_Network.dll
+# IR_Database=dll\external\IR_Database.dll
+# IR_Graphics=dll\external\IR_Graphics.dll
+# IR_Audio=dll\external\IR_Audio.dll
+
+# 第三方DLL（可选）
+# CustomDLL=dll\external\CustomDLL.dll

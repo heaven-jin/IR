@@ -1,0 +1,42 @@
+// IR完整窗口管理功能测试
+// 测试所有已实现的窗口管理功能
+
+IR_Console.IR_PrintLine "=== IR完整窗口管理功能测试 ==="
+IR_Console.IR_PrintLine "1. 创建主窗口"
+
+// 创建主窗口
+IR_GUI.IR_CreateWindow "IR主窗口" 200 150 600 400
+IR_Console.IR_PrintLine "主窗口创建完成"
+
+// 显示窗口
+IR_GUI.IR_ShowWindow 1 true
+IR_Console.IR_PrintLine "主窗口已显示"
+
+// 修改窗口标题
+IR_Console.IR_PrintLine "2. 修改窗口标题"
+IR_GUI.IR_SetWindowTitle 1 "IR窗口-标题已修改"
+IR_Console.IR_PrintLine "窗口标题已修改"
+
+// 调整窗口大小
+IR_Console.IR_PrintLine "3. 调整窗口大小"
+IR_GUI.IR_SetWindowSize 1 700 500
+IR_Console.IR_PrintLine "窗口大小已调整"
+
+// 移动窗口位置
+IR_Console.IR_PrintLine "4. 移动窗口位置"
+IR_GUI.IR_SetWindowPosition 1 300 200
+IR_Console.IR_PrintLine "窗口位置已移动"
+
+// 创建第二个窗口
+IR_Console.IR_PrintLine "5. 创建第二个窗口"
+IR_GUI.IR_CreateWindow "IR第二窗口" 400 300 400 300
+IR_GUI.IR_ShowWindow 2 true
+IR_Console.IR_PrintLine "第二个窗口已创建并显示"
+
+IR_Console.IR_PrintLine "6. 开始消息循环"
+IR_Console.IR_PrintLine "请关闭所有窗口来结束程序"
+
+// 处理窗口消息
+IR_GUI.IR_ProcessMessages
+
+IR_Console.IR_PrintLine "所有测试完成！"

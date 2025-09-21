@@ -1,0 +1,7 @@
+# ir_nested_module.o - 嵌套模块
+# 演示多层include调用
+
+IR_Console.IR_PrintLine "    [嵌套模块] 深层模块开始"
+IR_Console.IR_PrintLine "    [嵌套模块] 执行深层逻辑"
+IR_Console.IR_PrintLine "    [嵌套模块] 处理复杂数据"
+IR_Console.IR_PrintLine "    [嵌套模块] 深层模块完成"

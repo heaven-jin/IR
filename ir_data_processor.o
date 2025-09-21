@@ -1,0 +1,8 @@
+# ir_data_processor.o - 数据处理器
+
+IR_Console.IR_PrintLine "    ▸ 数据处理器启动"
+IR_Console.IR_PrintLine "    ▸ 加载输入数据"
+IR_Console.IR_PrintLine "    ▸ 执行数据清洗"
+IR_Console.IR_PrintLine "    ▸ 应用业务规则"
+IR_Console.IR_PrintLine "    ▸ 数据验证和校验"
+IR_Console.IR_PrintLine "    ▸ 数据处理完成"

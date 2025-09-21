@@ -1,0 +1,7 @@
+# ir_config_loader.o - 配置加载器
+
+IR_Console.IR_PrintLine "    ▸ 配置加载器启动"
+IR_Console.IR_PrintLine "    ▸ 读取系统配置文件"
+IR_Console.IR_PrintLine "    ▸ 解析用户偏好设置"
+IR_Console.IR_PrintLine "    ▸ 验证配置完整性"
+IR_Console.IR_PrintLine "    ▸ 配置加载完成"

@@ -1,0 +1,59 @@
+# IR框架简单演示程序
+# 只使用已验证可用的模块
+
+# 加载基础模块
+load_dll "IR_Console"
+load_dll "IR_GUI"
+
+# 全局变量
+main_window = 0
+button1 = 0
+button2 = 0
+
+# 主程序函数
+function main():
+    IR_Console.IR_PrintLine "=== IR框架简单演示 ==="
+    IR_Console.IR_PrintLine "正在创建演示窗口..."
+    
+    # 创建主窗口
+    main_window = IR_GUI.IR_CreateWindow "IR框架演示" 200 200 600 400
+    
+    if main_window > 0:
+        IR_Console.IR_PrintLine "窗口创建成功"
+        
+        # 创建按钮
+        button1 = IR_GUI.IR_CreateButton main_window "Hello World" 50 50 120 30
+        button2 = IR_GUI.IR_CreateButton main_window "关闭程序" 200 50 120 30
+        
+        # 绑定事件
+        IR_GUI.IR_SetButtonCallback button1 "on_hello_click"
+        IR_GUI.IR_SetButtonCallback button2 "on_close_click"
+        
+        # 显示窗口
+        IR_GUI.IR_ShowWindow main_window true
+        
+        IR_Console.IR_PrintLine "演示程序已启动，请与窗口交互"
+        IR_Console.IR_PrintLine "点击按钮测试功能"
+        
+        # 消息循环
+        IR_GUI.IR_MessageLoop
+    else:
+        IR_Console.IR_PrintLine "错误：窗口创建失败"
+    endif
+endfunction
+
+# 按钮事件处理函数
+function on_hello_click():
+    IR_Console.IR_PrintLine "Hello World 按钮被点击！"
+    IR_GUI.IR_MessageBox main_window "Hello World!" "IR框架演示" 0
+endfunction
+
+function on_close_click():
+    IR_Console.IR_PrintLine "正在关闭程序..."
+    IR_GUI.IR_CloseWindow main_window
+endfunction
+
+# 启动程序
+main()
+
+IR_Console.IR_PrintLine "程序执行完成"

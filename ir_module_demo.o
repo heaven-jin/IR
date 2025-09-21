@@ -1,0 +1,8 @@
+# ir_module_demo.o - 演示模块文件
+# 这个文件通过include语句被主程序调用
+
+IR_Console.IR_PrintLine "  -> 进入演示模块"
+IR_Console.IR_PrintLine "  -> 模块功能1: 数据处理"
+IR_Console.IR_PrintLine "  -> 模块功能2: 业务逻辑"
+IR_Console.IR_PrintLine "  -> 模块功能3: 结果输出"
+IR_Console.IR_PrintLine "  -> 演示模块执行完成"

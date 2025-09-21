@@ -1,0 +1,9 @@
+# ir_startup_module.o - 系统启动模块
+
+IR_Console.IR_PrintLine "  → 启动模块开始执行"
+IR_Console.IR_PrintLine "  → 检查系统环境"
+IR_Console.IR_PrintLine "  → 初始化配置参数"
+IR_Console.IR_PrintLine "  → 建立系统连接"
+IR_Console.IR_PrintLine "  → 加载用户配置"
+include "ir_config_loader.o"
+IR_Console.IR_PrintLine "  → 启动模块执行完成"

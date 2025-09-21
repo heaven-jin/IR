@@ -1,0 +1,26 @@
+# ir_config.o - IR Main Program Source File
+# This file is automatically executed when the program starts
+# 现在支持流控制和动态DLL加载
+
+# 主程序开始
+IR_Console.IR_PrintLine "=== IR集成环境 v2.0 主程序 ==="
+IR_Console.IR_PrintLine "支持动态DLL加载和流控制"
+IR_Console.IR_PrintLine ""
+
+# 动态加载DLL演示
+IR_Console.IR_PrintLine "正在动态加载DLL..."
+load_dll "IR_GUI"
+IR_Console.IR_PrintLine "DLL加载完成"
+IR_Console.IR_PrintLine ""
+
+# 流控制演示 - 包含其他.o文件
+IR_Console.IR_PrintLine "执行流控制 - 包含其他程序模块:"
+include "ir_module_demo.o"
+IR_Console.IR_PrintLine ""
+
+# 主程序逻辑
+IR_Console.IR_PrintLine "主程序逻辑执行中..."
+IR_Console.IR_PrintLine "Hello World from IR Main Program!"
+IR_Console.IR_PrintLine "IR框架现在完全由配置文件控制"
+IR_Console.IR_PrintLine ""
+IR_Console.IR_PrintLine "=== 主程序执行完成 ==="

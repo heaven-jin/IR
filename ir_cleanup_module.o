@@ -1,0 +1,9 @@
+# ir_cleanup_module.o - 清理和关闭模块
+
+IR_Console.IR_PrintLine "  → 清理模块开始执行"
+IR_Console.IR_PrintLine "  → 保存用户数据"
+IR_Console.IR_PrintLine "  → 关闭网络连接"
+IR_Console.IR_PrintLine "  → 释放系统资源"
+IR_Console.IR_PrintLine "  → 清理临时文件"
+IR_Console.IR_PrintLine "  → 记录系统日志"
+IR_Console.IR_PrintLine "  → 系统清理完成"

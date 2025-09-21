@@ -1,0 +1,26 @@
+# ir_advanced_test.o - 高级功能测试文件
+# 测试动态DLL加载和流控制功能
+
+IR_Console.IR_PrintLine "=== IR框架高级功能测试 ==="
+IR_Console.IR_PrintLine "测试1: 基础DLL功能"
+IR_Console.IR_PrintLine "Hello from IR_Console.dll!"
+IR_Console.IR_PrintLine ""
+
+IR_Console.IR_PrintLine "测试2: 动态加载IR_GUI.dll"
+load_dll "IR_GUI"
+IR_Console.IR_PrintLine "IR_GUI.dll加载成功"
+IR_Console.IR_PrintLine ""
+
+IR_Console.IR_PrintLine "测试3: 流控制 - 包含子模块"
+include "ir_submodule1.o"
+IR_Console.IR_PrintLine ""
+
+IR_Console.IR_PrintLine "测试4: 流控制 - 包含另一个子模块"
+include "ir_submodule2.o"
+IR_Console.IR_PrintLine ""
+
+IR_Console.IR_PrintLine "测试5: 尝试加载不存在的DLL（应该失败）"
+load_dll "IR_NonExistent"
+IR_Console.IR_PrintLine ""
+
+IR_Console.IR_PrintLine "=== 高级功能测试完成 ==="

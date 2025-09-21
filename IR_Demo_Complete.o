@@ -1,0 +1,562 @@
+# IR_Demo_Complete.o - IR框架完整功能演示
+# 这是一个综合演示程序，展示IR框架的各种功能模块
+
+load_dll "IR_Console"
+load_dll "IR_GUI"
+load_dll "IR_Math"
+load_dll "IR_File"
+load_dll "IR_System"
+load_dll "IR_TextEditor"
+
+# 全局变量
+main_window = 0
+status_label = 0
+demo_notebook = 0
+current_demo = 0
+
+# 演示程序主入口
+function main():
+    IR_Console.IR_PrintLine "=== IR框架完整功能演示 ==="
+    IR_Console.IR_PrintLine "正在初始化演示程序..."
+    
+    create_main_interface()
+    show_welcome_message()
+    
+    IR_Console.IR_PrintLine "演示程序已启动，请选择要演示的功能"
+endfunction
+
+# 创建主界面
+function create_main_interface():
+    # 创建主窗口
+    main_window = IR_GUI.IR_CreateWindow "IR框架功能演示 v1.0" 200 100 800 600
+    if main_window < 0:
+        IR_Console.IR_PrintLine "错误：无法创建主窗口"
+        return
+    endif
+    
+    # 创建标题
+    title_label = IR_GUI.IR_CreateLabel main_window "IR集成环境功能演示" 20 20 760 40
+    IR_GUI.IR_SetLabelFont title_label "Arial" 16 true
+    
+    # 创建功能按钮区域
+    create_demo_buttons()
+    
+    # 创建状态栏
+    status_label = IR_GUI.IR_CreateLabel main_window "就绪 - 请选择要演示的功能" 20 550 760 25
+    
+    # 显示主窗口
+    IR_GUI.IR_ShowWindow main_window true
+    
+    IR_Console.IR_PrintLine "主界面创建完成"
+endfunction
+
+# 创建演示功能按钮
+function create_demo_buttons():
+    button_width = 150
+    button_height = 40
+    start_x = 50
+    start_y = 80
+    gap_x = 170
+    gap_y = 60
+    
+    # 第一行按钮
+    console_btn = IR_GUI.IR_CreateButton main_window "控制台演示" start_x start_y button_width button_height
+    gui_btn = IR_GUI.IR_CreateButton main_window "GUI控件演示" (start_x + gap_x) start_y button_width button_height
+    math_btn = IR_GUI.IR_CreateButton main_window "数学计算演示" (start_x + gap_x * 2) start_y button_width button_height
+    file_btn = IR_GUI.IR_CreateButton main_window "文件操作演示" (start_x + gap_x * 3) start_y button_width button_height
+    
+    # 第二行按钮
+    row2_y = start_y + gap_y
+    system_btn = IR_GUI.IR_CreateButton main_window "系统信息演示" start_x row2_y button_width button_height
+    editor_btn = IR_GUI.IR_CreateButton main_window "文本编辑器" (start_x + gap_x) row2_y button_width button_height
+    game_btn = IR_GUI.IR_CreateButton main_window "小游戏演示" (start_x + gap_x * 2) row2_y button_width button_height
+    calc_btn = IR_GUI.IR_CreateButton main_window "计算器演示" (start_x + gap_x * 3) row2_y button_width button_height
+    
+    # 第三行按钮
+    row3_y = start_y + gap_y * 2
+    graphics_btn = IR_GUI.IR_CreateButton main_window "图形绘制演示" start_x row3_y button_width button_height
+    data_btn = IR_GUI.IR_CreateButton main_window "数据处理演示" (start_x + gap_x) row3_y button_width button_height
+    network_btn = IR_GUI.IR_CreateButton main_window "网络功能演示" (start_x + gap_x * 2) row3_y button_width button_height
+    help_btn = IR_GUI.IR_CreateButton main_window "帮助和文档" (start_x + gap_x * 3) row3_y button_width button_height
+    
+    # 控制按钮
+    row4_y = start_y + gap_y * 3
+    exit_btn = IR_GUI.IR_CreateButton main_window "退出程序" (start_x + gap_x * 3) row4_y button_width button_height
+    
+    # 绑定事件
+    bind_demo_events(console_btn, gui_btn, math_btn, file_btn, system_btn, editor_btn, game_btn, calc_btn, graphics_btn, data_btn, network_btn, help_btn, exit_btn)
+endfunction
+
+# 绑定演示事件
+function bind_demo_events(console_btn, gui_btn, math_btn, file_btn, system_btn, editor_btn, game_btn, calc_btn, graphics_btn, data_btn, network_btn, help_btn, exit_btn):
+    IR_GUI.IR_SetEventHandler console_btn "click" "demo_console"
+    IR_GUI.IR_SetEventHandler gui_btn "click" "demo_gui"
+    IR_GUI.IR_SetEventHandler math_btn "click" "demo_math"
+    IR_GUI.IR_SetEventHandler file_btn "click" "demo_file"
+    IR_GUI.IR_SetEventHandler system_btn "click" "demo_system"
+    IR_GUI.IR_SetEventHandler editor_btn "click" "demo_editor"
+    IR_GUI.IR_SetEventHandler game_btn "click" "demo_game"
+    IR_GUI.IR_SetEventHandler calc_btn "click" "demo_calculator"
+    IR_GUI.IR_SetEventHandler graphics_btn "click" "demo_graphics"
+    IR_GUI.IR_SetEventHandler data_btn "click" "demo_data"
+    IR_GUI.IR_SetEventHandler network_btn "click" "demo_network"
+    IR_GUI.IR_SetEventHandler help_btn "click" "demo_help"
+    IR_GUI.IR_SetEventHandler exit_btn "click" "exit_program"
+endfunction
+
+# 显示欢迎消息
+function show_welcome_message():
+    welcome_text = "欢迎使用IR框架功能演示程序！\n\n"
+    welcome_text = welcome_text + "本程序展示了IR框架的各种功能模块：\n"
+    welcome_text = welcome_text + "• 控制台输入输出\n"
+    welcome_text = welcome_text + "• GUI界面开发\n"
+    welcome_text = welcome_text + "• 数学计算功能\n"
+    welcome_text = welcome_text + "• 文件系统操作\n"
+    welcome_text = welcome_text + "• 系统信息获取\n"
+    welcome_text = welcome_text + "• 文本编辑器\n"
+    welcome_text = welcome_text + "• 小游戏开发\n"
+    welcome_text = welcome_text + "• 图形绘制\n\n"
+    welcome_text = welcome_text + "请点击相应按钮开始演示！"
+    
+    IR_Console.IR_PrintLine welcome_text
+endfunction
+
+# 控制台演示
+function demo_console():
+    update_status "正在演示控制台功能..."
+    IR_Console.IR_PrintLine "\n=== 控制台功能演示 ==="
+    
+    # 基本输出演示
+    IR_Console.IR_PrintLine "1. 基本文本输出："
+    IR_Console.IR_PrintLine "   Hello, IR Framework!"
+    IR_Console.IR_PrintLine "   你好，IR集成环境！"
+    
+    # 格式化输出演示
+    IR_Console.IR_PrintLine "\n2. 格式化输出："
+    current_time = IR_System.IR_GetCurrentTime
+    IR_Console.IR_PrintLine "   当前时间戳: " + current_time
+    
+    # 数学计算输出
+    IR_Console.IR_PrintLine "\n3. 数学计算结果输出："
+    result = IR_Math.IR_Add 123 456
+    IR_Console.IR_PrintLine "   123 + 456 = " + result
+    
+    # 循环输出演示
+    IR_Console.IR_PrintLine "\n4. 循环输出演示："
+    for i in range(5):
+        IR_Console.IR_PrintLine "   循环第 " + (i + 1) + " 次"
+    endfor
+    
+    IR_Console.IR_PrintLine "\n控制台功能演示完成！"
+    update_status "控制台演示完成"
+endfunction
+
+# GUI控件演示
+function demo_gui():
+    update_status "正在演示GUI控件功能..."
+    IR_Console.IR_PrintLine "\n=== GUI控件功能演示 ==="
+    
+    # 创建演示窗口
+    demo_window = IR_GUI.IR_CreateWindow "GUI控件演示" 300 200 500 400
+    
+    # 创建各种控件
+    IR_GUI.IR_CreateLabel demo_window "这是一个标签控件" 20 20 200 25
+    
+    demo_textbox = IR_GUI.IR_CreateTextBox demo_window 20 60 200 25
+    IR_GUI.IR_SetTextBoxText demo_textbox "这是文本框"
+    
+    demo_button = IR_GUI.IR_CreateButton demo_window "点击测试" 20 100 100 30
+    
+    demo_checkbox = IR_GUI.IR_CreateCheckBox demo_window "复选框" 20 140 100 25
+    
+    demo_listbox = IR_GUI.IR_CreateListBox demo_window 20 180 200 100
+    IR_GUI.IR_AddListItem demo_listbox "列表项 1"
+    IR_GUI.IR_AddListItem demo_listbox "列表项 2"
+    IR_GUI.IR_AddListItem demo_listbox "列表项 3"
+    
+    # 创建关闭按钮
+    close_btn = IR_GUI.IR_CreateButton demo_window "关闭窗口" 350 320 100 30
+    
+    # 绑定事件
+    IR_GUI.IR_SetEventHandler demo_button "click" "on_demo_button_click"
+    IR_GUI.IR_SetEventHandler close_btn "click" "close_demo_window"
+    
+    # 显示窗口
+    IR_GUI.IR_ShowWindow demo_window true
+    
+    IR_Console.IR_PrintLine "GUI控件演示窗口已打开"
+    update_status "GUI控件演示窗口已打开"
+endfunction
+
+# 数学计算演示
+function demo_math():
+    update_status "正在演示数学计算功能..."
+    IR_Console.IR_PrintLine "\n=== 数学计算功能演示 ==="
+    
+    # 基础运算
+    IR_Console.IR_PrintLine "1. 基础四则运算："
+    a = 15
+    b = 7
+    IR_Console.IR_PrintLine "   " + a + " + " + b + " = " + IR_Math.IR_Add(a, b)
+    IR_Console.IR_PrintLine "   " + a + " - " + b + " = " + IR_Math.IR_Subtract(a, b)
+    IR_Console.IR_PrintLine "   " + a + " × " + b + " = " + IR_Math.IR_Multiply(a, b)
+    IR_Console.IR_PrintLine "   " + a + " ÷ " + b + " = " + IR_Math.IR_Divide(a, b)
+    
+    # 高级数学函数
+    IR_Console.IR_PrintLine "\n2. 高级数学函数："
+    angle = 1.5708  # π/2
+    IR_Console.IR_PrintLine "   sin(π/2) = " + IR_Math.IR_Sin(angle)
+    IR_Console.IR_PrintLine "   cos(0) = " + IR_Math.IR_Cos(0)
+    IR_Console.IR_PrintLine "   √16 = " + IR_Math.IR_Sqrt(16)
+    IR_Console.IR_PrintLine "   2³ = " + IR_Math.IR_Power(2, 3)
+    
+    # 复杂计算示例
+    IR_Console.IR_PrintLine "\n3. 复杂计算示例（勾股定理）："
+    x = 3
+    y = 4
+    z = IR_Math.IR_Sqrt(IR_Math.IR_Add(IR_Math.IR_Power(x, 2), IR_Math.IR_Power(y, 2)))
+    IR_Console.IR_PrintLine "   直角三角形边长 " + x + ", " + y + "，斜边长 = " + z
+    
+    IR_Console.IR_PrintLine "\n数学计算功能演示完成！"
+    update_status "数学计算演示完成"
+endfunction
+
+# 文件操作演示
+function demo_file():
+    update_status "正在演示文件操作功能..."
+    IR_Console.IR_PrintLine "\n=== 文件操作功能演示 ==="
+    
+    # 创建测试文件
+    test_content = "这是IR框架文件操作演示\n"
+    test_content = test_content + "创建时间: " + IR_System.IR_GetCurrentTime + "\n"
+    test_content = test_content + "支持中文内容\n"
+    test_content = test_content + "文件操作功能正常！"
+    
+    test_file = "ir_demo_test.txt"
+    
+    IR_Console.IR_PrintLine "1. 写入文件演示："
+    write_result = IR_File.IR_WriteFile test_file test_content
+    if write_result:
+        IR_Console.IR_PrintLine "   文件写入成功: " + test_file
+    else:
+        IR_Console.IR_PrintLine "   文件写入失败"
+    endif
+    
+    # 检查文件存在
+    IR_Console.IR_PrintLine "\n2. 检查文件存在性："
+    if IR_File.IR_FileExists test_file:
+        IR_Console.IR_PrintLine "   文件存在: " + test_file
+    else:
+        IR_Console.IR_PrintLine "   文件不存在: " + test_file
+    endif
+    
+    # 读取文件
+    IR_Console.IR_PrintLine "\n3. 读取文件内容："
+    read_content = IR_File.IR_ReadFile test_file
+    if read_content != null:
+        IR_Console.IR_PrintLine "   文件内容："
+        IR_Console.IR_PrintLine "   " + read_content
+    else:
+        IR_Console.IR_PrintLine "   文件读取失败"
+    endif
+    
+    # 列出当前目录文件
+    IR_Console.IR_PrintLine "\n4. 列出当前目录文件："
+    files = IR_File.IR_ListFiles "."
+    if files != null:
+        IR_Console.IR_PrintLine "   当前目录包含以下文件："
+        for file in files:
+            IR_Console.IR_PrintLine "   - " + file
+        endfor
+    endif
+    
+    IR_Console.IR_PrintLine "\n文件操作功能演示完成！"
+    update_status "文件操作演示完成"
+endfunction
+
+# 系统信息演示
+function demo_system():
+    update_status "正在演示系统信息功能..."
+    IR_Console.IR_PrintLine "\n=== 系统信息功能演示 ==="
+    
+    # 获取系统信息
+    IR_Console.IR_PrintLine "1. 系统信息："
+    screen_width = IR_System.IR_GetScreenWidth
+    screen_height = IR_System.IR_GetScreenHeight
+    current_time = IR_System.IR_GetCurrentTime
+    
+    IR_Console.IR_PrintLine "   屏幕分辨率: " + screen_width + " × " + screen_height
+    IR_Console.IR_PrintLine "   当前时间戳: " + current_time
+    
+    # 系统控制演示
+    IR_Console.IR_PrintLine "\n2. 系统控制演示："
+    IR_Console.IR_PrintLine "   开始3秒倒计时..."
+    
+    for i in range(3):
+        countdown = 3 - i
+        IR_Console.IR_PrintLine "   倒计时: " + countdown
+        IR_System.IR_Sleep 1000  # 等待1秒
+    endfor
+    
+    IR_Console.IR_PrintLine "   倒计时完成！"
+    
+    IR_Console.IR_PrintLine "\n系统信息功能演示完成！"
+    update_status "系统信息演示完成"
+endfunction
+
+# 文本编辑器演示
+function demo_editor():
+    update_status "正在启动文本编辑器演示..."
+    IR_Console.IR_PrintLine "\n=== 文本编辑器功能演示 ==="
+    
+    # 启动文本编辑器
+    IR_Console.IR_PrintLine "正在启动IR文本编辑器..."
+    include "ir_text_editor.o"
+    
+    update_status "文本编辑器已启动"
+endfunction
+
+# 计算器演示
+function demo_calculator():
+    update_status "正在启动计算器演示..."
+    IR_Console.IR_PrintLine "\n=== 计算器功能演示 ==="
+    
+    # 启动计算器
+    IR_Console.IR_PrintLine "正在启动IR计算器..."
+    include "IR_Demo_Calculator.o"
+    
+    update_status "计算器已启动"
+endfunction
+
+# 小游戏演示
+function demo_game():
+    update_status "正在演示小游戏功能..."
+    IR_Console.IR_PrintLine "\n=== 小游戏功能演示 ==="
+    
+    # 创建简单的猜数字游戏
+    game_window = IR_GUI.IR_CreateWindow "猜数字游戏" 400 300 350 250
+    
+    IR_GUI.IR_CreateLabel game_window "猜数字游戏 (1-100)" 20 20 300 25
+    IR_GUI.IR_CreateLabel game_window "请输入您的猜测:" 20 60 150 25
+    
+    guess_input = IR_GUI.IR_CreateTextBox game_window 20 90 100 25
+    guess_button = IR_GUI.IR_CreateButton game_window "猜测" 130 90 60 25
+    
+    result_label = IR_GUI.IR_CreateLabel game_window "开始游戏！" 20 130 300 25
+    new_game_btn = IR_GUI.IR_CreateButton game_window "新游戏" 20 170 80 30
+    close_game_btn = IR_GUI.IR_CreateButton game_window "关闭" 250 170 80 30
+    
+    # 初始化游戏
+    target_number = IR_Math.IR_Random 1 100
+    guess_count = 0
+    
+    IR_GUI.IR_ShowWindow game_window true
+    
+    IR_Console.IR_PrintLine "猜数字游戏已启动！"
+    update_status "猜数字游戏已启动"
+endfunction
+
+# 图形绘制演示
+function demo_graphics():
+    update_status "正在演示图形绘制功能..."
+    IR_Console.IR_PrintLine "\n=== 图形绘制功能演示 ==="
+    
+    # 创建绘图窗口
+    graphics_window = IR_GUI.IR_CreateWindow "图形绘制演示" 500 200 400 400
+    
+    # 创建绘图画布
+    canvas = IR_GUI.IR_CreateCanvas graphics_window 20 20 360 320
+    
+    # 绘制基本图形
+    IR_GUI.IR_DrawLine canvas 50 50 150 50 255 0 0  # 红色直线
+    IR_GUI.IR_DrawRect canvas 200 50 100 60 0 255 0  # 绿色矩形
+    IR_GUI.IR_DrawCircle canvas 100 150 40 0 0 255  # 蓝色圆形
+    
+    # 绘制复杂图案
+    for i in range(10):
+        x = 50 + i * 20
+        y = 250 + IR_Math.IR_Sin(i * 0.5) * 30
+        IR_GUI.IR_DrawPixel canvas x y 255 255 0  # 黄色像素点
+    endfor
+    
+    IR_GUI.IR_CreateButton graphics_window "清除画布" 20 350 80 30
+    IR_GUI.IR_CreateButton graphics_window "关闭" 300 350 80 30
+    
+    IR_GUI.IR_ShowWindow graphics_window true
+    
+    IR_Console.IR_PrintLine "图形绘制演示窗口已打开"
+    update_status "图形绘制演示已启动"
+endfunction
+
+# 数据处理演示
+function demo_data():
+    update_status "正在演示数据处理功能..."
+    IR_Console.IR_PrintLine "\n=== 数据处理功能演示 ==="
+    
+    # 创建测试数据
+    data_array = [10, 25, 30, 15, 40, 35, 20, 45, 50, 5]
+    
+    IR_Console.IR_PrintLine "1. 原始数据："
+    data_str = ""
+    for value in data_array:
+        data_str = data_str + value + " "
+    endfor
+    IR_Console.IR_PrintLine "   " + data_str
+    
+    # 计算统计信息
+    IR_Console.IR_PrintLine "\n2. 统计信息："
+    total = 0
+    max_value = data_array[0]
+    min_value = data_array[0]
+    
+    for value in data_array:
+        total = IR_Math.IR_Add total value
+        if value > max_value:
+            max_value = value
+        endif
+        if value < min_value:
+            min_value = value
+        endif
+    endfor
+    
+    average = IR_Math.IR_Divide total len(data_array)
+    
+    IR_Console.IR_PrintLine "   总和: " + total
+    IR_Console.IR_PrintLine "   平均值: " + average
+    IR_Console.IR_PrintLine "   最大值: " + max_value
+    IR_Console.IR_PrintLine "   最小值: " + min_value
+    IR_Console.IR_PrintLine "   数据个数: " + len(data_array)
+    
+    # 数据排序演示
+    IR_Console.IR_PrintLine "\n3. 数据排序（冒泡排序）："
+    sorted_array = data_array.copy()
+    
+    for i in range(len(sorted_array)):
+        for j in range(len(sorted_array) - 1 - i):
+            if sorted_array[j] > sorted_array[j + 1]:
+                temp = sorted_array[j]
+                sorted_array[j] = sorted_array[j + 1]
+                sorted_array[j + 1] = temp
+            endif
+        endfor
+    endfor
+    
+    sorted_str = ""
+    for value in sorted_array:
+        sorted_str = sorted_str + value + " "
+    endfor
+    IR_Console.IR_PrintLine "   排序后: " + sorted_str
+    
+    IR_Console.IR_PrintLine "\n数据处理功能演示完成！"
+    update_status "数据处理演示完成"
+endfunction
+
+# 网络功能演示
+function demo_network():
+    update_status "网络功能演示（模拟）"
+    IR_Console.IR_PrintLine "\n=== 网络功能演示 ==="
+    
+    IR_Console.IR_PrintLine "注意：这是网络功能的模拟演示"
+    IR_Console.IR_PrintLine "实际的网络模块正在开发中..."
+    
+    # 模拟网络请求
+    IR_Console.IR_PrintLine "\n1. 模拟HTTP请求："
+    IR_Console.IR_PrintLine "   正在连接服务器..."
+    IR_System.IR_Sleep 1000
+    IR_Console.IR_PrintLine "   连接成功！"
+    IR_Console.IR_PrintLine "   发送请求..."
+    IR_System.IR_Sleep 500
+    IR_Console.IR_PrintLine "   收到响应: HTTP 200 OK"
+    
+    # 模拟数据传输
+    IR_Console.IR_PrintLine "\n2. 模拟数据传输："
+    for i in range(5):
+        progress = (i + 1) * 20
+        IR_Console.IR_PrintLine "   传输进度: " + progress + "%"
+        IR_System.IR_Sleep 300
+    endfor
+    IR_Console.IR_PrintLine "   数据传输完成！"
+    
+    IR_Console.IR_PrintLine "\n网络功能演示完成！"
+    update_status "网络功能演示完成"
+endfunction
+
+# 帮助和文档
+function demo_help():
+    update_status "显示帮助信息"
+    IR_Console.IR_PrintLine "\n=== IR框架帮助和文档 ==="
+    
+    help_window = IR_GUI.IR_CreateWindow "IR框架帮助" 300 150 600 500
+    
+    help_text = "IR集成环境帮助文档\n\n"
+    help_text = help_text + "1. 框架概述\n"
+    help_text = help_text + "   IR框架是一个模块化的程序开发平台\n"
+    help_text = help_text + "   支持脚本驱动的应用程序开发\n\n"
+    
+    help_text = help_text + "2. 主要模块\n"
+    help_text = help_text + "   • IR_Console - 控制台输入输出\n"
+    help_text = help_text + "   • IR_GUI - 图形用户界面\n"
+    help_text = help_text + "   • IR_Math - 数学计算功能\n"
+    help_text = help_text + "   • IR_File - 文件系统操作\n"
+    help_text = help_text + "   • IR_System - 系统信息和控制\n"
+    help_text = help_text + "   • IR_TextEditor - 文本编辑功能\n\n"
+    
+    help_text = help_text + "3. 基本语法\n"
+    help_text = help_text + "   变量定义: name = \"value\"\n"
+    help_text = help_text + "   函数调用: IR_Console.IR_PrintLine \"text\"\n"
+    help_text = help_text + "   条件语句: if condition: ... endif\n"
+    help_text = help_text + "   循环语句: for i in range(10): ... endfor\n\n"
+    
+    help_text = help_text + "4. 更多信息\n"
+    help_text = help_text + "   请查看项目目录中的文档文件：\n"
+    help_text = help_text + "   • IR框架开发者指南.md\n"
+    help_text = help_text + "   • IR框架API参考文档.md\n"
+    help_text = help_text + "   • IR框架DLL开发设计文档.md"
+    
+    help_editor = IR_TextEditor.IR_CreateTextEditor help_window 20 20 560 400
+    IR_TextEditor.IR_SetEditorText help_editor help_text
+    IR_TextEditor.IR_SetEditorReadOnly help_editor true
+    
+    close_help_btn = IR_GUI.IR_CreateButton help_window "关闭" 520 430 60 30
+    
+    IR_GUI.IR_ShowWindow help_window true
+    
+    IR_Console.IR_PrintLine "帮助窗口已打开"
+endfunction
+
+# 退出程序
+function exit_program():
+    IR_Console.IR_PrintLine "\n感谢使用IR框架功能演示程序！"
+    IR_Console.IR_PrintLine "程序即将退出..."
+    
+    # 清理资源
+    IR_GUI.IR_DestroyWindow main_window
+    
+    IR_Console.IR_PrintLine "再见！"
+    IR_System.IR_Exit 0
+endfunction
+
+# 更新状态栏
+function update_status(message):
+    if status_label > 0:
+        IR_GUI.IR_SetLabelText status_label message
+    endif
+endfunction
+
+# 演示按钮点击事件
+function on_demo_button_click():
+    IR_Console.IR_PrintLine "演示按钮被点击了！"
+endfunction
+
+# 关闭演示窗口
+function close_demo_window():
+    # 这里应该关闭对应的演示窗口
+    IR_Console.IR_PrintLine "演示窗口已关闭"
+endfunction
+
+# 启动演示程序
+main()
+
+IR_Console.IR_PrintLine "\nIR框架完整功能演示程序已启动"
+IR_Console.IR_PrintLine "请在主窗口中选择要演示的功能"
+IR_Console.IR_PrintLine "每个演示都会在控制台显示详细信息"

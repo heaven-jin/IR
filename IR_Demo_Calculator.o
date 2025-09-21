@@ -1,0 +1,340 @@
+# IR_Demo_Calculator.o - IR框架计算器演示程序
+# 这是一个完整的计算器应用，展示IR框架的GUI和数学功能
+
+load_dll "IR_GUI"
+load_dll "IR_Console"
+load_dll "IR_Math"
+
+# 全局变量
+main_window = 0
+display_text = 0
+current_value = 0
+stored_value = 0
+current_operation = ""
+input_buffer = "0"
+is_new_input = true
+
+# 按钮ID数组
+button_ids = {}
+
+# 主程序入口
+function main():
+    IR_Console.IR_PrintLine "=== IR框架计算器演示 ==="
+    IR_Console.IR_PrintLine "正在创建计算器界面..."
+    
+    create_calculator_window()
+    setup_calculator_buttons()
+    
+    IR_Console.IR_PrintLine "计算器已启动，可以开始使用"
+endfunction
+
+# 创建计算器主窗口
+function create_calculator_window():
+    # 创建主窗口
+    main_window = IR_GUI.IR_CreateWindow "IR计算器 v1.0" 300 200 280 400
+    if main_window < 0:
+        IR_Console.IR_PrintLine "错误：无法创建主窗口"
+        return
+    endif
+    
+    # 创建显示区域
+    display_text = IR_GUI.IR_CreateTextBox main_window 10 10 250 40
+    IR_GUI.IR_SetTextBoxText display_text "0"
+    IR_GUI.IR_SetTextBoxReadOnly display_text true
+    
+    # 显示窗口
+    IR_GUI.IR_ShowWindow main_window true
+    
+    IR_Console.IR_PrintLine "计算器窗口创建成功"
+endfunction
+
+# 设置计算器按钮
+function setup_calculator_buttons():
+    # 按钮布局：4行5列
+    button_width = 50
+    button_height = 40
+    start_x = 10
+    start_y = 60
+    gap = 5
+    
+    # 第一行：清除和操作
+    button_ids["C"] = IR_GUI.IR_CreateButton main_window "C" start_x start_y button_width button_height
+    button_ids["CE"] = IR_GUI.IR_CreateButton main_window "CE" (start_x + (button_width + gap) * 1) start_y button_width button_height
+    button_ids["back"] = IR_GUI.IR_CreateButton main_window "←" (start_x + (button_width + gap) * 2) start_y button_width button_height
+    button_ids["/"] = IR_GUI.IR_CreateButton main_window "÷" (start_x + (button_width + gap) * 3) start_y button_width button_height
+    
+    # 第二行：数字7-9和乘法
+    row_y = start_y + (button_height + gap) * 1
+    button_ids["7"] = IR_GUI.IR_CreateButton main_window "7" start_x row_y button_width button_height
+    button_ids["8"] = IR_GUI.IR_CreateButton main_window "8" (start_x + (button_width + gap) * 1) row_y button_width button_height
+    button_ids["9"] = IR_GUI.IR_CreateButton main_window "9" (start_x + (button_width + gap) * 2) row_y button_width button_height
+    button_ids["*"] = IR_GUI.IR_CreateButton main_window "×" (start_x + (button_width + gap) * 3) row_y button_width button_height
+    
+    # 第三行：数字4-6和减法
+    row_y = start_y + (button_height + gap) * 2
+    button_ids["4"] = IR_GUI.IR_CreateButton main_window "4" start_x row_y button_width button_height
+    button_ids["5"] = IR_GUI.IR_CreateButton main_window "5" (start_x + (button_width + gap) * 1) row_y button_width button_height
+    button_ids["6"] = IR_GUI.IR_CreateButton main_window "6" (start_x + (button_width + gap) * 2) row_y button_width button_height
+    button_ids["-"] = IR_GUI.IR_CreateButton main_window "−" (start_x + (button_width + gap) * 3) row_y button_width button_height
+    
+    # 第四行：数字1-3和加法
+    row_y = start_y + (button_height + gap) * 3
+    button_ids["1"] = IR_GUI.IR_CreateButton main_window "1" start_x row_y button_width button_height
+    button_ids["2"] = IR_GUI.IR_CreateButton main_window "2" (start_x + (button_width + gap) * 1) row_y button_width button_height
+    button_ids["3"] = IR_GUI.IR_CreateButton main_window "3" (start_x + (button_width + gap) * 2) row_y button_width button_height
+    button_ids["+"] = IR_GUI.IR_CreateButton main_window "+" (start_x + (button_width + gap) * 3) row_y button_width button_height
+    
+    # 第五行：0、小数点和等号
+    row_y = start_y + (button_height + gap) * 4
+    button_ids["0"] = IR_GUI.IR_CreateButton main_window "0" start_x row_y (button_width * 2 + gap) button_height
+    button_ids["."] = IR_GUI.IR_CreateButton main_window "." (start_x + (button_width + gap) * 2) row_y button_width button_height
+    button_ids["="] = IR_GUI.IR_CreateButton main_window "=" (start_x + (button_width + gap) * 3) row_y button_width button_height
+    
+    # 绑定事件处理函数
+    bind_button_events()
+    
+    IR_Console.IR_PrintLine "计算器按钮创建完成"
+endfunction
+
+# 绑定按钮事件
+function bind_button_events():
+    # 数字按钮
+    IR_GUI.IR_SetEventHandler button_ids["0"] "click" "on_number_0"
+    IR_GUI.IR_SetEventHandler button_ids["1"] "click" "on_number_1"
+    IR_GUI.IR_SetEventHandler button_ids["2"] "click" "on_number_2"
+    IR_GUI.IR_SetEventHandler button_ids["3"] "click" "on_number_3"
+    IR_GUI.IR_SetEventHandler button_ids["4"] "click" "on_number_4"
+    IR_GUI.IR_SetEventHandler button_ids["5"] "click" "on_number_5"
+    IR_GUI.IR_SetEventHandler button_ids["6"] "click" "on_number_6"
+    IR_GUI.IR_SetEventHandler button_ids["7"] "click" "on_number_7"
+    IR_GUI.IR_SetEventHandler button_ids["8"] "click" "on_number_8"
+    IR_GUI.IR_SetEventHandler button_ids["9"] "click" "on_number_9"
+    
+    # 操作按钮
+    IR_GUI.IR_SetEventHandler button_ids["+"] "click" "on_operation_add"
+    IR_GUI.IR_SetEventHandler button_ids["-"] "click" "on_operation_subtract"
+    IR_GUI.IR_SetEventHandler button_ids["*"] "click" "on_operation_multiply"
+    IR_GUI.IR_SetEventHandler button_ids["/"] "click" "on_operation_divide"
+    IR_GUI.IR_SetEventHandler button_ids["="] "click" "on_equals"
+    
+    # 功能按钮
+    IR_GUI.IR_SetEventHandler button_ids["C"] "click" "on_clear_all"
+    IR_GUI.IR_SetEventHandler button_ids["CE"] "click" "on_clear_entry"
+    IR_GUI.IR_SetEventHandler button_ids["back"] "click" "on_backspace"
+    IR_GUI.IR_SetEventHandler button_ids["."] "click" "on_decimal_point"
+endfunction
+
+# 数字按钮事件处理函数
+function on_number_0():
+    input_number "0"
+endfunction
+
+function on_number_1():
+    input_number "1"
+endfunction
+
+function on_number_2():
+    input_number "2"
+endfunction
+
+function on_number_3():
+    input_number "3"
+endfunction
+
+function on_number_4():
+    input_number "4"
+endfunction
+
+function on_number_5():
+    input_number "5"
+endfunction
+
+function on_number_6():
+    input_number "6"
+endfunction
+
+function on_number_7():
+    input_number "7"
+endfunction
+
+function on_number_8():
+    input_number "8"
+endfunction
+
+function on_number_9():
+    input_number "9"
+endfunction
+
+# 数字输入处理
+function input_number(digit):
+    if is_new_input:
+        input_buffer = digit
+        is_new_input = false
+    else:
+        if input_buffer == "0":
+            input_buffer = digit
+        else:
+            input_buffer = input_buffer + digit
+        endif
+    endif
+    
+    update_display()
+    IR_Console.IR_PrintLine "输入数字: " + digit + ", 当前值: " + input_buffer
+endfunction
+
+# 操作按钮事件处理
+function on_operation_add():
+    perform_operation "+"
+endfunction
+
+function on_operation_subtract():
+    perform_operation "-"
+endfunction
+
+function on_operation_multiply():
+    perform_operation "*"
+endfunction
+
+function on_operation_divide():
+    perform_operation "/"
+endfunction
+
+# 执行运算操作
+function perform_operation(operation):
+    if current_operation != "":
+        calculate_result()
+    endif
+    
+    stored_value = string_to_number(input_buffer)
+    current_operation = operation
+    is_new_input = true
+    
+    IR_Console.IR_PrintLine "执行操作: " + operation + ", 存储值: " + stored_value
+endfunction
+
+# 等号按钮处理
+function on_equals():
+    if current_operation != "":
+        calculate_result()
+        current_operation = ""
+        is_new_input = true
+        IR_Console.IR_PrintLine "计算完成，结果: " + current_value
+    endif
+endfunction
+
+# 计算结果
+function calculate_result():
+    current_value = string_to_number(input_buffer)
+    result = 0
+    
+    if current_operation == "+":
+        result = IR_Math.IR_Add stored_value current_value
+    elif current_operation == "-":
+        result = IR_Math.IR_Subtract stored_value current_value
+    elif current_operation == "*":
+        result = IR_Math.IR_Multiply stored_value current_value
+    elif current_operation == "/":
+        if current_value != 0:
+            result = IR_Math.IR_Divide stored_value current_value
+        else:
+            IR_Console.IR_PrintLine "错误：除数不能为零"
+            result = 0
+        endif
+    endif
+    
+    input_buffer = number_to_string(result)
+    current_value = result
+    update_display()
+endfunction
+
+# 清除所有
+function on_clear_all():
+    input_buffer = "0"
+    current_value = 0
+    stored_value = 0
+    current_operation = ""
+    is_new_input = true
+    update_display()
+    IR_Console.IR_PrintLine "清除所有数据"
+endfunction
+
+# 清除当前输入
+function on_clear_entry():
+    input_buffer = "0"
+    is_new_input = true
+    update_display()
+    IR_Console.IR_PrintLine "清除当前输入"
+endfunction
+
+# 退格
+function on_backspace():
+    if len(input_buffer) > 1:
+        input_buffer = input_buffer[0:-1]  # 删除最后一个字符
+    else:
+        input_buffer = "0"
+    endif
+    update_display()
+    IR_Console.IR_PrintLine "退格，当前值: " + input_buffer
+endfunction
+
+# 小数点
+function on_decimal_point():
+    if "." not in input_buffer:
+        if is_new_input:
+            input_buffer = "0."
+            is_new_input = false
+        else:
+            input_buffer = input_buffer + "."
+        endif
+        update_display()
+        IR_Console.IR_PrintLine "添加小数点: " + input_buffer
+    endif
+endfunction
+
+# 更新显示
+function update_display():
+    IR_GUI.IR_SetTextBoxText display_text input_buffer
+endfunction
+
+# 工具函数：字符串转数字
+function string_to_number(str):
+    # 简化实现，实际应该有更完善的转换
+    if str == "0":
+        return 0
+    elif str == "1":
+        return 1
+    elif str == "2":
+        return 2
+    elif str == "3":
+        return 3
+    elif str == "4":
+        return 4
+    elif str == "5":
+        return 5
+    elif str == "6":
+        return 6
+    elif str == "7":
+        return 7
+    elif str == "8":
+        return 8
+    elif str == "9":
+        return 9
+    else:
+        # 对于复杂数字，使用数学库转换
+        return IR_Math.IR_ParseNumber str
+    endif
+endfunction
+
+# 工具函数：数字转字符串
+function number_to_string(num):
+    # 简化实现
+    return IR_Math.IR_NumberToString num
+endfunction
+
+# 启动计算器
+main()
+
+IR_Console.IR_PrintLine "计算器演示程序运行完成"
+IR_Console.IR_PrintLine "您可以使用鼠标点击按钮进行计算"
+IR_Console.IR_PrintLine "支持基本的四则运算：+、-、×、÷"
+IR_Console.IR_PrintLine "按C清除所有，按CE清除当前输入，按←退格"

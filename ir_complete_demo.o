@@ -1,0 +1,31 @@
+# ir_complete_demo.o - IR框架完整功能演示
+# 展示动态DLL加载、流控制、模块化编程的综合应用
+
+IR_Console.IR_PrintLine "╔══════════════════════════════════════╗"
+IR_Console.IR_PrintLine "║        IR框架 v2.0 完整演示          ║"
+IR_Console.IR_PrintLine "║    动态DLL加载 + 流控制 + 模块化     ║"
+IR_Console.IR_PrintLine "╚══════════════════════════════════════╝"
+IR_Console.IR_PrintLine ""
+
+IR_Console.IR_PrintLine "[阶段1] 系统初始化"
+IR_Console.IR_PrintLine "正在加载核心模块..."
+load_dll "IR_GUI"
+IR_Console.IR_PrintLine "✓ GUI模块加载完成"
+IR_Console.IR_PrintLine ""
+
+IR_Console.IR_PrintLine "[阶段2] 执行启动模块"
+include "ir_startup_module.o"
+IR_Console.IR_PrintLine ""
+
+IR_Console.IR_PrintLine "[阶段3] 执行主要业务逻辑"
+include "ir_business_logic.o"
+IR_Console.IR_PrintLine ""
+
+IR_Console.IR_PrintLine "[阶段4] 执行清理和关闭"
+include "ir_cleanup_module.o"
+IR_Console.IR_PrintLine ""
+
+IR_Console.IR_PrintLine "╔══════════════════════════════════════╗"
+IR_Console.IR_PrintLine "║           演示程序执行完成           ║"
+IR_Console.IR_PrintLine "║     IR框架功能验证成功！            ║"
+IR_Console.IR_PrintLine "╚══════════════════════════════════════╝"

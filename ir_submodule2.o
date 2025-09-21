@@ -1,0 +1,9 @@
+# ir_submodule2.o - 子模块2
+# 演示嵌套模块调用
+
+IR_Console.IR_PrintLine "  [子模块2] 启动中..."
+IR_Console.IR_PrintLine "  [子模块2] 调用嵌套模块:"
+include "ir_nested_module.o"
+IR_Console.IR_PrintLine "  [子模块2] 嵌套模块调用完成"
+IR_Console.IR_PrintLine "  [子模块2] 执行后处理"
+IR_Console.IR_PrintLine "  [子模块2] 模块2执行完成"

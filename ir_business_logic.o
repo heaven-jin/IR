@@ -1,0 +1,10 @@
+# ir_business_logic.o - 主要业务逻辑模块
+
+IR_Console.IR_PrintLine "  → 业务逻辑模块启动"
+IR_Console.IR_PrintLine "  → 执行数据处理流程"
+include "ir_data_processor.o"
+IR_Console.IR_PrintLine "  → 执行用户交互流程"
+include "ir_user_interface.o"
+IR_Console.IR_PrintLine "  → 执行结果计算"
+IR_Console.IR_PrintLine "  → 生成输出报告"
+IR_Console.IR_PrintLine "  → 业务逻辑执行完成"

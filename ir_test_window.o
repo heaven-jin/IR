@@ -1,0 +1,23 @@
+// IR测试文件 - 窗口创建功能测试
+// 这个文件演示如何使用IR框架创建和管理窗口
+
+IR_Console.IR_PrintLine "=== IR窗口管理功能测试 ==="
+IR_Console.IR_PrintLine "正在创建测试窗口..."
+
+// 创建一个窗口
+// 参数：标题 x坐标 y坐标 宽度 高度
+IR_GUI.IR_CreateWindow "IR测试窗口" 100 100 800 600
+
+IR_Console.IR_PrintLine "窗口创建完成！"
+IR_Console.IR_PrintLine "显示窗口..."
+
+// 显示窗口 (窗口ID=1, 显示=true)
+IR_GUI.IR_ShowWindow 1 true
+
+IR_Console.IR_PrintLine "窗口已显示，开始消息循环..."
+IR_Console.IR_PrintLine "请关闭窗口来结束程序"
+
+// 处理窗口消息
+IR_GUI.IR_ProcessMessages
+
+IR_Console.IR_PrintLine "测试完成！"

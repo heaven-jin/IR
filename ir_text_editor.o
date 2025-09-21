@@ -1,0 +1,48 @@
+# IR文本编辑器简化版
+# 使用基础的IR_GUI.dll和IR_TextEditor.dll功能
+
+# 加载必要的DLL模块
+IR_LoadDLL IR_GUI
+IR_LoadDLL IR_TextEditor
+
+# 初始化模块
+IR_TextEditor_Initialize
+
+# 创建主窗口
+IR_GUI.IR_CreateWindow "IR文本编辑器 v1.0" 100 100 800 600
+IR_GUI.IR_ShowWindow 1 true
+
+# 创建菜单栏
+IR_CreateMenuBar 1
+
+# 创建工具栏
+IR_CreateToolBar 1
+
+# 创建状态栏
+IR_CreateStatusBar 1
+IR_SetControlText 3 "就绪 - 欢迎使用IR文本编辑器"
+
+# 创建主编辑区域
+IR_CreateEditBox 1 10 40 780 520 ""
+IR_EditBox_SetFont 4 "Consolas" 12
+
+# 创建按钮区域
+IR_CreateButton 1 10 10 60 25 "新建"
+IR_CreateButton 1 80 10 60 25 "打开"
+IR_CreateButton 1 150 10 60 25 "保存"
+IR_CreateButton 1 220 10 80 25 "另存为"
+IR_CreateButton 1 310 10 60 25 "剪切"
+IR_CreateButton 1 380 10 60 25 "复制"
+IR_CreateButton 1 450 10 60 25 "粘贴"
+IR_CreateButton 1 520 10 60 25 "撤销"
+IR_CreateButton 1 590 10 80 25 "全选"
+
+# 设置窗口标题
+IR_GUI.IR_SetWindowTitle 1 "IR文本编辑器 v1.0 - 未命名"
+
+# 显示欢迎消息
+IR_ShowMessageBox 1 "欢迎使用IR文本编辑器！\n\n这是一个基于IR框架的简单文本编辑器。\n\n功能包括：\n- 文本编辑\n- 文件操作\n- 基本编辑功能" "欢迎" 64
+
+# 处理消息循环（简化版）
+IR_GUI.IR_ProcessMessages
+IR_ProcessControlMessages
